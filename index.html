@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAMIQS</title>
+<meta name="claude:search" content="FAMIQS is a mobile-friendly quality portal for construction contractors. Staff search and open Google Drive folders for procedures, controlled documents, audits and training, in a soft pastel design.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF8;--card:#fff;--ink:#483044;--brand:#743F67;--soft:#E8D5E2;--gold:#A9853B;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241821;--card:#35232F;--ink:#FFFDF8;--brand:#E8D5E2;--soft:#483044;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241821;--card:#35232F;--ink:#FFFDF8;--brand:#E8D5E2;--soft:#483044;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif}
+header{background:#483044;color:#FFFDF8;padding:24px 16px;border-bottom:5px solid var(--gold)}
+header div,main{max-width:760px;margin:auto}
+h1{font:700 40px/1 "Barlow Semi Condensed",sans-serif;margin:0 0 4px;letter-spacing:.03em}
+header p{margin:0 0 16px}
+input{width:100%;font:inherit;padding:12px 14px;border-radius:8px;border:2px solid #E8D5E2;background:#FFFDF8;color:#483044}
+main{padding:8px 16px 32px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+nav button{font:inherit;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid var(--brand);background:none;color:var(--brand)}
+nav button[aria-pressed="true"]{background:#743F67;border-color:#743F67;color:#FFFDF8}
+h2{font:700 22px "Barlow Semi Condensed",sans-serif;color:var(--brand);margin:20px 0 4px}
+.note{margin:0 0 10px;font-size:14px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+a{display:flex;flex-direction:column;justify-content:center;min-height:60px;height:100%;padding:10px 14px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--soft);border-left:5px solid var(--gold);border-radius:6px}
+a small{font-weight:400;opacity:.8}
+a:hover{border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+#home{grid-template-columns:1fr;margin-top:8px}
+#home a{flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;min-height:72px;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;font-size:18px}
+svg{width:34px;height:34px;flex:none}
+#back{display:inline-block;height:auto;min-height:0;margin-top:12px;background:none;border:0;padding:8px 0;color:var(--brand)}
+/* pastel neumorphic */
+:root,:root[data-theme="light"]{--bg:#E9EBF4;--card:#EEF0F8;--ink:#2F2A45;--brand:#4A45A8;--soft:#DCDFEC;--hi:#fff;--lo:#C3C7DA}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#23222F;--card:#292838;--ink:#F3F2FA;--brand:#BDB8FF;--soft:#3A384C;--hi:#323144;--lo:#171620}}
+:root[data-theme="dark"]{--bg:#23222F;--card:#292838;--ink:#F3F2FA;--brand:#BDB8FF;--soft:#3A384C;--hi:#323144;--lo:#171620}
+header{max-width:760px;margin:16px auto 0;width:calc(100% - 32px);color:#2F2A45;border:0;border-radius:28px;padding:28px 20px;background:linear-gradient(135deg,#F8C3D0,#FBE0C8 30%,#D9C6EF 65%,#B9DDF2);box-shadow:8px 8px 20px var(--lo),-8px -8px 20px var(--hi)}
+input{border:0;border-radius:30px;background:#FFFFFFD9;color:#2F2A45;box-shadow:inset 3px 3px 7px #C3C7DA,inset -3px -3px 7px #fff}
+nav{padding:12px 4px}
+nav button{border:0;background:var(--card);box-shadow:3px 3px 7px var(--lo),-3px -3px 7px var(--hi)}
+nav button[aria-pressed="true"]{background:linear-gradient(135deg,#2F6FE4,#7B5CD6);color:#fff}
+ul{gap:14px}
+a{border:0;border-radius:18px;box-shadow:5px 5px 12px var(--lo),-5px -5px 12px var(--hi)}
+#back{box-shadow:none}
+#home{grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+#home a{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:140px;padding:16px;border:0;border-radius:24px;font-size:16px;color:#2F2A45;background:linear-gradient(160deg,#D5DCFA,#AEBBF2)}
+#home li:nth-child(2) a{background:linear-gradient(160deg,#FBE0E0,#F5BFC8)}
+#home li:nth-child(3) a{background:linear-gradient(160deg,#DDF3EC,#B3E0D6)}
+#home li:nth-child(4) a{background:linear-gradient(160deg,#EDE2FA,#D3BFF0)}
+#home li:nth-child(5) a{grid-column:auto;background:linear-gradient(160deg,#FCEBD5,#F8D3A8)}
+#home li:last-child:nth-child(odd){grid-column:1/-1}
+svg{width:52px;height:52px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 6px 10px #2F2A4533}
+/* clean card layout */
+:root,:root[data-theme="light"]{--bg:#F4F6FC;--card:#fff;--ink:#17213F;--brand:#24397A;--soft:#E3E8F6;--hi:#fff;--lo:#D3D9EC}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121726;--card:#1C2338;--ink:#EEF1FB;--brand:#AFC0FF;--soft:#2D3652;--hi:#1C2338;--lo:#0A0E1A}}
+:root[data-theme="dark"]{--bg:#121726;--card:#1C2338;--ink:#EEF1FB;--brand:#AFC0FF;--soft:#2D3652;--hi:#1C2338;--lo:#0A0E1A}
+header{background:var(--card);color:var(--ink);padding:16px;box-shadow:0 10px 24px var(--lo)}
+header h1{font-size:28px;color:var(--brand)}
+header p{font-size:13px;margin-bottom:10px}
+#hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;align-items:center;margin-top:20px;padding:20px;border-radius:24px;background:linear-gradient(135deg,var(--card) 60%,#AFC6FF55,#F8C3D055);box-shadow:0 14px 30px var(--lo)}
+#hero h2{margin:0 0 8px;font-size:30px;line-height:1.1;color:var(--ink)}
+#hero p{margin:0 0 14px;font-size:14px}
+#hero a{display:inline-block;height:auto;min-height:0;background:#1F2F6B;color:#fff;border:0;border-radius:8px;padding:11px 16px;box-shadow:none}
+#hero svg{width:100%;height:170px;padding:0;border-radius:18px;background:none;box-shadow:0 10px 20px var(--lo)}
+#stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}
+#stats div{background:var(--card);border-radius:14px;padding:10px 4px;box-shadow:0 6px 14px var(--lo)}
+#stats b{display:block;font-size:26px;color:var(--brand)}
+#home a,#home li:nth-child(n) a{background:var(--card);color:var(--ink);min-height:120px;box-shadow:0 10px 22px var(--lo)}
+#home svg{background:var(--bg);box-shadow:none}
+/* pastel colour scheme, whole portal */
+:root,:root[data-theme="light"]{--bg:#D3DADF;--card:#ECEEF6;--ink:#22233A;--brand:#1F57C3;--soft:#D9DCEA;--hi:#fff;--lo:#9FA9C255;--g1:#BFD2CC;--g2:#FBF6E3;--g3:#B9C0D6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#23262F;--card:#2E3140;--ink:#F1F2F8;--brand:#A9C4FF;--soft:#40445A;--hi:#3A3E50;--lo:#00000066;--g1:#22302E;--g2:#33312A;--g3:#262839}}
+:root[data-theme="dark"]{--bg:#23262F;--card:#2E3140;--ink:#F1F2F8;--brand:#A9C4FF;--soft:#40445A;--hi:#3A3E50;--lo:#00000066;--g1:#22302E;--g2:#33312A;--g3:#262839}
+body{min-height:100vh;background:linear-gradient(215deg,var(--g2),var(--g1) 35%,var(--g3)) fixed var(--bg)}
+header,#hero,#stats div,a,nav button{background:var(--card);border:1px solid var(--hi)}
+header{border-radius:22px}
+#hero a,nav button[aria-pressed="true"]{background:linear-gradient(90deg,#1466D8,#5A8CF0);color:#fff;border:0;border-radius:30px}
+#home li:nth-child(n) a{color:#1B1D33}
+#home li:nth-child(1) a{background:linear-gradient(170deg,#C9D0F4,#93A6EE)}
+#home li:nth-child(2) a{background:linear-gradient(170deg,#FADDE0,#F2B6C0)}
+#home li:nth-child(3) a{background:linear-gradient(170deg,#D5F0F0,#9FD6DC)}
+#home li:nth-child(4) a{background:linear-gradient(170deg,#E9DCF6,#CDB3EA)}
+#home li:nth-child(5) a{background:linear-gradient(170deg,#FBE8CF,#F5CC9C)}
+#home svg{background:#fff;box-shadow:0 6px 10px #22233A33}
+#back{background:none;border:0}
+#hero a{margin:0 6px 8px 0}
+#dash .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+#dash .kpi div{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 8px 18px var(--lo)}
+#dash .kpi b{display:block;font-size:30px;color:var(--brand)}
+</style>
+</head>
+<body>
+<header><div>
+<h1>FAMIQS</h1>
+<p>Quality engineering portal for construction contractors</p>
+<input id="q" type="search" placeholder="Search, e.g. RFI, audit, kalibrasi" aria-label="Search documents">
+</div></header>
+<main><section id="hero"><div><h2>Kualiti bermula di sini</h2><p>Prosedur, dokumen terkawal dan audit dalam satu tempat.</p><a href="#qms">Lihat prosedur</a><a href="#dashboard">Dashboard</a></div>
+<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#F6B9C6" d="M0 0h200v170H0z"/><path fill="#FAD5B8" d="M0 45C50 70 110 20 200 35v135H0z"/><path fill="#C9BCE6" d="M0 80C60 50 120 100 200 55v115H0z"/><path fill="#DDA8DA" d="M0 105c70-20 110 30 200 30v35H0z"/><path fill="#4C6FE0" d="M90 170c50-5 85-30 110-70v70z"/></svg>
+<div id="stats"><div><b>5</b>Folder utama</div><div><b>8</b>Prosedur</div><div><b>Rev.00</b>Semakan prosedur</div></div></section><ul id="home"></ul><section id="dash" hidden><h2>Dashboard</h2>
+<div class="kpi"><div><b>8</b>Procedures HOD approved</div><div><b>In progress</b>Procedure status in Drive</div></div>
+<h2>Document centre</h2><ul><li><a href="#qms">Procedures and controlled documents</a></li></ul>
+<h2>Audit and NCR</h2><ul>
+<li><a href="https://drive.google.com/drive/folders/1-iwwPRwU4sXuTqEBsXCqEyvCJU2jr26l" target="_blank" rel="noopener">Internal Audit</a></li>
+<li><a href="https://drive.google.com/drive/folders/1NnaKI_BJxAWXDSJpJYqM_JnHDE4OPoWP" target="_blank" rel="noopener">External Audit</a></li>
+<li><a href="https://drive.google.com/drive/folders/10AKRYu3WE1wbKBDPdy0JdjQXkQ5vKdYW" target="_blank" rel="noopener">Corrective Action</a></li></ul>
+<h2>Training and acknowledgement</h2><ul><li><a href="https://drive.google.com/drive/folders/12XJQydzB8Ie01SvOjA6p_jEutHkk47WT" target="_blank" rel="noopener">Training &amp; Awareness folder</a></li></ul>
+<h2>Not set up yet</h2><div class="kpi"><div>KPI and quality objectives<br><small>No data yet</small></div><div>NCR and CAR count<br><small>No data yet</small></div><div>My tasks<br><small>No data yet</small></div><div>Clause guide<br><small>No content yet</small></div></div></section><a id="back" href="#home-page">‹ Home</a><nav id="nav"></nav><div id="list"></div><p id="none" hidden>No match. Try a shorter word or choose All.</p></main>
+<script>
+const S=[
+["Procedures","Status in Drive: In Progress (HOD Approved)",[
+["Prosidur Permulaan Kerja","1KvP3DcTS_bMDjmt6ez2E_fCQRtzBevwo","P-JOP-PMB-PPP"],
+["Prosidur Kalibrasi dan Penyelenggaraan","1yYsE6fHtqivUbvfgzzMFBPFmc6MgHzm7","P-JOP-POM-KAL"],
+["Prosidur Penyerahan Projek","1qosmWTpnhTqalmaXWFA8Qwu8Y3Hj9lZx","P-JOP-PMB-HO"],
+["Prosidur Pemeriksaan dan Pengujian","1WEUrR4fS03UbFLs0QthFuWrRUIUdcmgZ","P-JOP-PMB-UJI"],
+["Request for Inspection Procedure","1KGdFmqaZ8HmOLBxehJPUYyl9K5mwEMTj","P-JOP-PMB-RFI"],
+["Prosedur Maklumbalas Pelanggan","1Z5xdPtOC3PqnSdivcBBmO88Jy5372m7E","P-JOP-PMB-MBP"],
+["Prosedur Permohonan Lanjutan Masa","18F_Y6LHJh5UJmu5GhV2q1xGrOSaOva1a","P-JOP-PMB-EOT"],
+["Prosedur Tuntutan Perubahan Kerja","12ktRQvoKKvmKQYdfhCZ1VMY1ljNIA0VY","P-JOP-PMB-VO"]]],
+["Controlled documents","",[
+["Quality Manual","17r03guOTTAuEVpIgtU9thmxm_ql8iNXo"],
+["State Road Maintained (SRM)","1xlpg1_qF-fr4KEmvDXsGb79GtdWmE0nv"],
+["Project Management for Building (PMB)","1HibKYl4T3pdB8_SY6LmpLK3NMYC5rYGP"],
+["Support (QMS, JPT, JSM)","1_lnNXCf6o__T3gDq1OUGJaOMxWJUy1JR"],
+["Masterlist","1dVMzZm-ypEkSqummdI1HDcFKiZ-DD-Db"]]],
+["Audit and CAR","",[
+["Internal Audit","1-iwwPRwU4sXuTqEBsXCqEyvCJU2jr26l"],
+["External Audit","1NnaKI_BJxAWXDSJpJYqM_JnHDE4OPoWP"],
+["Corrective Action","10AKRYu3WE1wbKBDPdy0JdjQXkQ5vKdYW"],
+["Management Review","1Tug5bupct12IQstthytrg2RFUnRzMh7y"],
+["Risk & Opportunity","19ZJupkylBH1EhAbBNlYMAbvRunZrJWIT"]]],
+["Training and teams","",[
+["Training & Awareness","12XJQydzB8Ie01SvOjA6p_jEutHkk47WT"],
+["Department Workspace","1zc1z2sdFJ-rboHI52Rg172p8hSda3ikv"]]]];
+const H=[
+["01 — QMS ISO 9001","","#5383DF"],
+["02 — ABMS ISO 37001","1byIuT47MzvmvvUYG2_2frQDuFz2lJ8HL","#E25037"],
+["03 — PROJECT QAQC","1LXW5GIYtcP8q0XzCYKDn9TKKuu3qQmTs","#8FCB5A"],
+["04 — KNOWLEDGE HUB","1URIc0wi-DYOm2ZX2FAu3Dr-2SfgaFDpo","#9B79D9"],
+["05 — TENDER","1rBAgvshRehC8hPy8qerfufPkkZcPp8lX","#4AA36C"]];
+const $=i=>document.getElementById(i);let cur="All";
+function draw(){
+const q=$("q").value.trim().toLowerCase();let out="";
+const qms=location.hash=="#qms",home=!qms&&!q;
+const folders=H.filter(f=>f[0].toLowerCase().includes(q));
+$("home").innerHTML=folders.map(f=>`<li><a ${f[1]?`href="https://drive.google.com/drive/folders/${f[1]}" target="_blank" rel="noopener"`:`href="#qms"`}><svg viewBox="0 0 24 24" fill="${f[2]}" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg>${f[0]}</a></li>`).join("");
+$("home").hidden=!qms&&!q?false:!q||!folders.length;
+$("back").hidden=$("nav").hidden=home;
+$("hero").hidden=!home;
+for(const [name,note,items] of S){
+if(cur!="All"&&cur!=name&&!q)continue;
+const hit=items.filter(i=>(i[0]+" "+(i[2]||"")+" "+name).toLowerCase().includes(q));
+if(!hit.length)continue;
+out+=`<h2>${name}</h2>${note?`<p class="note">${note}</p>`:""}<ul>${hit.map(i=>`<li><a href="https://drive.google.com/drive/folders/${i[1]}" target="_blank" rel="noopener">${i[0]}${i[2]?`<small>${i[2]}, Rev.00</small>`:""}</a></li>`).join("")}</ul>`}
+$("list").innerHTML=home?"":out;$("none").hidden=home||!!out||!!folders.length;
+[...$("nav").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent==cur));
+const dash=location.hash=="#dashboard"&&!q;
+$("dash").hidden=!dash;
+if(dash){$("home").hidden=$("hero").hidden=$("nav").hidden=true;$("list").innerHTML="";$("back").hidden=false}}
+["All",...S.map(s=>s[0])].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{cur=n;$("q").value="";draw()};$("nav").append(b)});
+$("q").oninput=draw;
+$("back").onclick=()=>{$("q").value="";cur="All";setTimeout(draw)};
+onhashchange=()=>{draw();scrollTo(0,0)};draw();
+</script>
+</body>
+</html>
